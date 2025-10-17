@@ -1,0 +1,50 @@
+                            }
+                            
+                            if (row > 0 && grid[row-1][j] === grid[row][j]) {
+                                grid[row-1][j] *= 2;
+                                score += grid[row-1][j];
+                                grid[row][j] = 0;
+                                moved = true;
+                            }
+                        }
+                    }
+                }
+                
+                return moved;
+            }
+            
+            function moveDown() {
+                let moved = false;
+                
+                for (let j = 0; j < gridSize; j++) {
+                    for (let i = gridSize - 2; i >= 0; i--) {
+                        if (grid[i][j] !== 0) {
+                            let row = i;
+                            while (row < gridSize - 1 && grid[row+1][j] === 0) {
+                                grid[row+1][j] = grid[row][j];
+                                grid[row][j] = 0;
+                                row++;
+                                moved = true;
+                            }
+                            
+                            if (row < gridSize - 1 && grid[row+1][j] === grid[row][j]) {
+                                grid[row+1][j] *= 2;
+                                score += grid[row+1][j];
+                                grid[row][j] = 0;
+                                moved = true;
+                            }
+                        }
+                    }
+                }
+                
+                return moved;
+            }
+            
+            function moveLeft() {
+                let moved = false;
+                
+                for (let i = 0; i < gridSize; i++) {
+                    for (let j = 1; j < gridSize; j++) {
+                        if (grid[i][j] !== 0) {
+                            let col = j;
+                            while (col >
